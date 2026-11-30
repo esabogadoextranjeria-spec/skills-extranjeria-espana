@@ -1,5 +1,9 @@
 # Cambios
 
+## 0.2.1 (30/11/2026)
+
+- Revisión jurídica de todas las skills por Yoel Alejandro Hernández García, abogado (ICAM).
+
 ## 0.2.0 (30/11/2026)
 
 - Cuatro skills nuevas: `familiar-de-espanol`, `estudios`, `nomada-digital` y `larga-duracion`.

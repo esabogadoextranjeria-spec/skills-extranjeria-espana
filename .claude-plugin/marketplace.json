@@ -9,7 +9,7 @@
       "name": "extranjeria-espana",
       "source": "./",
       "description": "Plazos, arraigos, reagrupación, familiar de español, estudios, nómada digital, larga duración y nacionalidad, según la normativa española vigente.",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "author": { "name": "Es Abogado Extranjería" },
       "license": "MIT",
       "keywords": ["extranjeria", "inmigracion", "espana", "derecho", "legal", "rd-1155-2024"]

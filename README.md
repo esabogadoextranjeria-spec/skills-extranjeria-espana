@@ -62,6 +62,10 @@ python scripts/plazos.py meses 2026-07-15 2 --contencioso          # contencioso
 [`evals/casos.md`](evals/casos.md) recoge preguntas reales con la respuesta correcta y el artículo, para comprobar
 que un modelo con las skills responde bien.
 
+## Revisión jurídica
+
+Contenido revisado por **Yoel Alejandro Hernández García**, abogado colegiado en el ICAM (30/11/2026).
+
 ## Cómo se mantiene
 
 - Cada dato se contrasta con el **texto consolidado del BOE** antes de publicarse.
@@ -86,4 +90,5 @@ General-purpose models still answer with the repealed 2011 regulation; these ski
 cite the article in the official gazette (BOE) for every rule. Eight skills cover deadlines, family-ties residence
 (arraigo), family reunification, family members of Spanish citizens, students, digital nomads, long-term residence
 and citizenship. Includes a tested deadline calculator implementing Article 30 of Law 39/2015 and the August rule for
-court appeals. Install in Claude Code with `/plugin marketplace add esabogadoextranjeria-spec/skills-extranjeria-espana`.
+court appeals. Content reviewed by Yoel Alejandro Hernández García, lawyer, Madrid Bar Association (ICAM).
+Install in Claude Code with `/plugin marketplace add esabogadoextranjeria-spec/skills-extranjeria-espana`.
