@@ -1,0 +1,19 @@
+name: tests
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pytest
+      - run: pytest -q tests
+      - name: Cada skill tiene name y description
+        run: |
+          for f in skills/*/SKILL.md; do
+            head -1 "$f" | grep -qx -- '---' || { echo "$f: falta frontmatter"; exit 1; }
+            grep -q '^name: ' "$f" || { echo "$f: falta name"; exit 1; }
+            grep -q '^description: ' "$f" || { echo "$f: falta description"; exit 1; }
+          done

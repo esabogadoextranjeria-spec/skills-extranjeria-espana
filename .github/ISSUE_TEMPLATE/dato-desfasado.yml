@@ -1,0 +1,24 @@
+name: Dato desfasado
+description: Un dato de una skill ya no coincide con la normativa vigente
+labels: ["normativa"]
+body:
+  - type: input
+    id: skill
+    attributes:
+      label: Skill y línea
+      placeholder: skills/arraigos/SKILL.md, línea 20
+    validations:
+      required: true
+  - type: textarea
+    id: ahora
+    attributes:
+      label: Qué dice ahora y qué debería decir
+    validations:
+      required: true
+  - type: input
+    id: fuente
+    attributes:
+      label: Enlace al BOE o a la resolución (ECLI/ROJ)
+      placeholder: https://www.boe.es/buscar/act.php?id=BOE-A-...
+    validations:
+      required: true

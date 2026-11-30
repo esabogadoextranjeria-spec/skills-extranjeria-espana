@@ -34,3 +34,27 @@ def test_habiles_con_festivo():
     fest = {date(2025, 12, 8)}
     # Viernes 05/12/2025 + 1 hábil, con el lunes 08/12 festivo -> martes 09/12
     assert plazo_habiles(date(2025, 12, 5), 1, fest) == date(2025, 12, 9)
+
+
+from plazos import plazo_meses_contencioso  # noqa: E402
+
+
+def test_contencioso_sin_agosto_igual_que_meses():
+    assert plazo_meses_contencioso(date(2025, 10, 14), 2) == date(2025, 12, 15)  # 14/12/2025 domingo -> lunes
+
+
+def test_contencioso_atraviesa_agosto():
+    # Notificado 20/06/2025: 2 meses = 20/08/2025, dentro de agosto
+    # -> 20/09/2025 (sábado) -> lunes 22/09/2025
+    assert plazo_meses_contencioso(date(2025, 6, 20), 2) == date(2025, 9, 22)
+
+
+def test_contencioso_agosto_entero():
+    # Notificado 15/07/2025: 2 meses = 15/09/2025; agosto no corre -> 15/10/2025 (miércoles)
+    assert plazo_meses_contencioso(date(2025, 7, 15), 2) == date(2025, 10, 15)
+
+
+def test_contencioso_notificado_en_agosto_se_rechaza():
+    import pytest
+    with pytest.raises(ValueError):
+        plazo_meses_contencioso(date(2025, 8, 10), 2)
